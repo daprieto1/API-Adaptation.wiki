@@ -44,18 +44,14 @@ M1Param.type !=  M2Param.type AND
 ```
 **action:**
 ```
-posParams = FoundSameParameterByName(M1, M2)
-M1Param = M1.API.Paths[x].Operation.Parameters[posParams.M1]
-M2Param = M2.API.Paths[y].Operation.Parameters[posParams.M2]
-Diff diff = new Diff()
-change.new.EObject = M2Param.name
-change.old.EObject = M1Param.name
-change.oldDefinition.type = M2Param.type
-change.newDefinition.type = M1Param.type
+atLeastOneParamChangeType = false
+while i < M1.API.Paths[x].Operation.Parameters.Legth do
 
-if (M1Param.type IS (object OR unspecified) AND M2Param.type IS (object OR unspecified) AND M1Param.Schema != M2Param.Schema)
-    change.oldDefinition.SchemaName = Schema
-    change.newDefinition.SchemaName = Schema
-endif 
-```
+	while j < M2.API.Paths[y].Operation.Parameters.Legth do
+		if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[j].name AND  
+		   M1.API.Paths[x].Operation.Parameters[i].type != M2.API.Paths[y].Operation.Parameters[j].type		then
+			atLeastOneParamChangeType = true;
+		endif
+	endwhile
+endwhile```
 
