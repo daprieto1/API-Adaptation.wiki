@@ -46,12 +46,12 @@ M1Param.type !=  M2Param.type AND
 ```
 atLeastOneParamChangeType = false
 while i < M1.API.Paths[x].Operation.Parameters.Legth do
-
 	while j < M2.API.Paths[y].Operation.Parameters.Legth do
 		if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[j].name AND  
 		   M1.API.Paths[x].Operation.Parameters[i].type != M2.API.Paths[y].Operation.Parameters[j].type		then
 			atLeastOneParamChangeType = true;
 		endif
 	endwhile
-endwhile```
+endwhile
+```
 
