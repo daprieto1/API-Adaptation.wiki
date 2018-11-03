@@ -1,3 +1,5 @@
+**Runtime changes between 2 different version of the same API**
+
 # Relocate parameter
 The parameter was changed of location, query param to body for example
 
@@ -54,4 +56,33 @@ while i < M1.API.Paths[x].Operation.Parameters.Legth do
 	endwhile
 endwhile
 ```
+
+# Increase Number of Parameters
+The number of parameters required could change. Normally they increased because more functionality has beed added
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+//new version has at least n+1 parameters than old version
+if M1.API.Paths[x].Operation.Parameters.Legth < M2.API.Paths[y].Operation.Parameters.Legth then
+
+//validate parameters in old version exist in new version
+M1.API.Paths[x].Operation.Parameters.forEach(paramM1 => M2.API.Paths[y].Operation.Parameters.Exist(paramM1) == true)
+```
+
+#
+**guard:**
+```
+```
+**action:**
+```
+```
+
 
