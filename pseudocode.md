@@ -77,7 +77,28 @@ if M1.API.Paths[x].Operation.Parameters.Legth < M2.API.Paths[y].Operation.Parame
 M1.API.Paths[x].Operation.Parameters.forEach(paramM1 => M2.API.Paths[y].Operation.Parameters.Exist(paramM1) == true)
 ```
 
+# Decrease Number of Parameters
+The number of parameters required could change. Normally decreased because old features has been deactivated.
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+//new version has at most n-1 parameters than old version
+if M1.API.Paths[x].Operation.Parameters.Legth > M2.API.Paths[y].Operation.Parameters.Legth then
+
+//validate parameters in new version exist in old version
+M2.API.Paths[y].Operation.Parameters.forEach(paramM2 => M1.API.Paths[x].Operation.Parameters.Exist(paramM2) == true)
+```
+
+
 #
+
 **guard:**
 ```
 ```
