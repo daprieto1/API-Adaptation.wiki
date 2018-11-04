@@ -147,6 +147,26 @@ endwhile
 ```
 
 
+# Delete Method
+The method is completely deleted or it is subsumed by other methods. In other words, the complete path is removed
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths.Length > 0 AND
+M2.API.Paths.Length > 0 
+```
+**action:**
+```
+methodWasRemoved = false
+
+while i < M1.API.Paths.Length do
+    pathM1 = M1.API.Paths[i].RelativePath
+    if NOT M2.API.Paths.Found(pathM2 => pathM2.RelativePath == pathM1) then
+        methodWasRemoved = true
+    endif
+endwhile
+```
 #
 
 **guard:**
