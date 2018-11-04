@@ -283,7 +283,6 @@ while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Op
 endwhile
 ```
 
-
 # Modify Content Type
 Update the content type that the application produce
 
@@ -300,18 +299,53 @@ M2.API.Paths[y].Parameters > 0 AND
 **action:**
 ```
 contentTypeUpdated= false
+//content type deleted
 while i < M1.API.Paths[x].Operation.produces do
     if  NOT M2.API.Paths[y].Operation.produces.Found(produceM2 => produceM2 == M1.API.Paths[x].Operation.produces[i]) then
         contentTypeUpdated = true
     endif
 endwhile
 
+//content type added
 while i < M2.API.Paths[y].Operation.produces do
     if  NOT M1.API.Paths[x].Operation.produces.Found(produceM1 => produceM1 == M2.API.Paths[y].Operation.produces[i]) then
 	contentTypeUpdated = true
     endif
 endwhile
 ```
+
+
+# Modify Content Type consumes
+Update the content type that the application consumes
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+M1.API.Paths[x].Parameters > 0 AND
+M2.API.Paths[y].Parameters > 0 AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+contentTypeConsumeUpdated= false
+//Content type deleted
+while i < M1.API.Paths[x].Operation.consumes do
+    if  NOT M2.API.Paths[y].Operation.consumes.Found(consumeM2 => consumeM2== M1.API.Paths[x].Operation.consumes[i]) then
+        contentTypeConsumeUpdated= true
+    endif
+endwhile
+
+//Content type added
+while i < M2.API.Paths[y].Operation.produces do
+    if  NOT M1.API.Paths[x].Operation.consumes.Found(consumeM1 => consumeM1== M2.API.Paths[y].Operation.consumes[i]) then
+        contentTypeConsumeUpdated= true
+    endif
+endwhile
+```
+
 
 #
 
