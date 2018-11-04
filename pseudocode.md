@@ -343,6 +343,48 @@ endwhile
 ```
 
 
+# Add Status Code
+Add new status code as response
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+0 < x < M1.API.Paths.Length AND
+0 < Y < M2.API.Paths.Length
+```
+**action:**
+```
+statusCodeAdded = false
+while i < M2.API.Paths[y].Operation.Responses.Length do
+    if  NOT M1.API.Paths[x].Operation.Responses.Find(responseM1 => reponseM1.code == M2.API.Paths[y].Operation.Responses[i].code)  then
+        statusCodeAdded = true;
+    endif
+endwhile
+```
+
+# Remove Status Code
+remove status code as response
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+0 < x < M1.API.Paths.Length AND
+0 < Y < M2.API.Paths.Length
+```
+**action:**
+```
+statusCodeRemoved = false
+while i < M1.API.Paths[x].Operation.Responses.Length do
+    if  NOT M2.API.Paths[y].Operation.Responses.Find(responseM2 => reponseM2.code == M1.API.Paths[x].Operation.Responses[i].code) then
+        statusCodeRemoved = true
+    endif
+endwhile
+```
+
 #
 
 **guard:**
