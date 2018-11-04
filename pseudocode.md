@@ -291,10 +291,8 @@ Update the content type that the application produce
 Exist (M1, M2) AND
 M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
 M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
-M1.API.Paths[x].Parameters > 0 AND
-M2.API.Paths[y].Parameters > 0 AND
-0 <= x < M1.API.Paths.Length AND
-0 <= Y < M2.API.Paths.Length
+0 < x < M1.API.Paths.Length AND
+0 < Y < M2.API.Paths.Length
 ```
 **action:**
 ```
@@ -323,10 +321,8 @@ Update the content type that the application consumes
 Exist (M1, M2) AND
 M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
 M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
-M1.API.Paths[x].Parameters > 0 AND
-M2.API.Paths[y].Parameters > 0 AND
-0 <= x < M1.API.Paths.Length AND
-0 <= Y < M2.API.Paths.Length
+0 < x < M1.API.Paths.Length AND
+0 < Y < M2.API.Paths.Length
 ```
 **action:**
 ```
