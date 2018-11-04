@@ -167,6 +167,49 @@ while i < M1.API.Paths.Length do
     endif
 endwhile
 ```
+# Unsupport Request Method
+That happends when a supported HTTP verb was supported but not now.
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+unsupportMethod = false
+
+if M1.API.Paths[x].head != null AND M2.API.Paths[y].head == null then
+    unsupportMethod= true
+endif
+
+if M1.API.Paths[x].get != null AND M2.API.Paths[y].get == null then
+    unsupportMethod= true
+endif
+
+if M1.API.Paths[x].patch != null AND M2.API.Paths[y].patch == nullthen
+    unsupportMethod= true
+endif
+
+if M1.API.Paths[x].options != null AND M2.API.Paths[y].options == nullthen
+    unsupportMethod= true
+endif
+
+if M1.API.Paths[x].put != null AND M2.API.Paths[y].put == null then
+    unsupportMethod= true
+endif
+
+if M1.API.Paths[x].delete != null AND M2.API.Paths[y].delete == null then
+   unsupportMethod = true
+endif
+
+if M1.API.Paths[x].post != null AND M2.API.Paths[y].post == null then
+    unsupportMethod = true
+endif
+```
+
 #
 
 **guard:**
