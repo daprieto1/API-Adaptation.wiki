@@ -48,7 +48,7 @@ M1Param.type !=  M2Param.type AND
 ```
 atLeastOneParamChangeType = false
 while i < M1.API.Paths[x].Operation.Parameters.Legth do
-	while j < M2.API.Paths[y].Operation.Parameters.Legth do
+	while j < M2.API.Paths[y].Operation.Parameters.Length do
 		if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[j].name AND  
 		   M1.API.Paths[x].Operation.Parameters[i].type != M2.API.Paths[y].Operation.Parameters[j].type		then
 			atLeastOneParamChangeType = true;
@@ -122,6 +122,30 @@ while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Op
     endif
 endwhile
 ```
+
+# Change Type of Return Value
+Change the response structure
+
+**guard:**
+```
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+returnParamChanged = false
+while i < M1.API.Paths[x].Operation.Responses.Length do
+    while j < M2.API.Paths[y].Operation.Responses.Length do
+        if M1.API.Paths[x].Operation.Responses[i].code == M2.API.Paths[y].Operation.Responses[j].code AND
+            M1.API.Paths[x].Operation.Responses[i].schema != M2.API.Paths[y].Operation.Responses[j].schema then
+            returnParamChanged = true;
+        endif
+    endwhile
+endwhile
+```
+
 
 #
 
