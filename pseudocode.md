@@ -307,9 +307,9 @@ while i < M1.API.Paths[x].Operation.produces do
 endwhile
 
 while i < M2.API.Paths[y].Operation.produces do
-	if  NOT M1.API.Paths[x].Operation.produces.Found(produceM1 => produceM1 == M2.API.Paths[y].Operation.produces[i]) then
-		contentTypeUpdated = true
-	endif
+    if  NOT M1.API.Paths[x].Operation.produces.Found(produceM1 => produceM1 == M2.API.Paths[y].Operation.produces[i]) then
+	contentTypeUpdated = true
+    endif
 endwhile
 ```
 
