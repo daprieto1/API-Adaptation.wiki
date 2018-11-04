@@ -79,6 +79,7 @@ M1.API.Paths[x].Operation.Parameters.forEach(paramM1 => M2.API.Paths[y].Operatio
 
 # Decrease Number of Parameters
 The number of parameters required could change. Normally decreased because old features has been deactivated.
+
 **guard:**
 ```
 Exist (M1, M2) AND
