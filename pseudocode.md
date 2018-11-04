@@ -70,11 +70,13 @@ M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
 ```
 **action:**
 ```
+hasNewParams = false
+
 //new version has at least n+1 parameters than old version
 if M1.API.Paths[x].Operation.Parameters.Legth < M2.API.Paths[y].Operation.Parameters.Legth then
-
-//validate parameters in old version exist in new version
-M1.API.Paths[x].Operation.Parameters.forEach(paramM1 => M2.API.Paths[y].Operation.Parameters.Exist(paramM1) == true)
+	//validate parameters in old version exist in new version
+	hasNewParams = M1.API.Paths[x].Operation.Parameters.forEach(paramM1 => M2.API.Paths[y].Operation.Parameters.Exist(paramM1) == true)
+endif
 ```
 
 # Decrease Number of Parameters
@@ -90,11 +92,13 @@ M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
 ```
 **action:**
 ```
+hasLessParams = false
+
 //new version has at most n-1 parameters than old version
 if M1.API.Paths[x].Operation.Parameters.Legth > M2.API.Paths[y].Operation.Parameters.Legth then
-
-//validate parameters in new version exist in old version
-M2.API.Paths[y].Operation.Parameters.forEach(paramM2 => M1.API.Paths[x].Operation.Parameters.Exist(paramM2) == true)
+	//validate parameters in new version exist in old version
+	hasLessParams = M2.API.Paths[y].Operation.Parameters.forEach(paramM2 => M1.API.Paths[x].Operation.Parameters.Exist(paramM2) == true)
+endif
 ```
 
 
