@@ -211,7 +211,7 @@ endif
 ```
 
 # Change Default Value of Parameter
-Default upper bound parameter is adder or updated
+Default value parameter is adder or updated
 
 **guard:**
 ```
@@ -234,6 +234,56 @@ while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Op
     endif
 endwhile
 ```
+# Change Upper Bound of Parameter
+Update the maximum value that a parameter can take
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+M1.API.Paths[x].Parameters > 0 AND
+M2.API.Paths[y].Parameters > 0 AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+changeUpperValue= false
+while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Operation.Parameters.Length do
+    if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[i].name AND
+       M1.API.Paths[x].Operation.Parameters[i].type == M2.API.Paths[y].Operation.Parameters[i].type AND
+       M1.API.Paths[x].Operation.Parameters[i].maximum != M2.API.Paths[y].Operation.Parameters[i].maximum then
+        changeUpperValue= true
+    endif
+endwhile
+```
+# Change lower Bound of Parameter
+Update the minimum value that a parameter can take
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+M1.API.Paths[x].Parameters > 0 AND
+M2.API.Paths[y].Parameters > 0 AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+changeLowerValue= false
+while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Operation.Parameters.Length do
+    if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[i].name AND
+       M1.API.Paths[x].Operation.Parameters[i].type == M2.API.Paths[y].Operation.Parameters[i].type AND
+       M1.API.Paths[x].Operation.Parameters[i].minimum != M2.API.Paths[y].Operation.Parameters[i].minimum then
+        changeLowerValue = true
+    endif
+endwhile
+```
+
+
 #
 
 **guard:**
@@ -242,5 +292,6 @@ endwhile
 **action:**
 ```
 ```
+
 
 
