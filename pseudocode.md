@@ -339,7 +339,7 @@ while i < M1.API.Paths[x].Operation.consumes do
 endwhile
 
 //Content type added
-while i < M2.API.Paths[y].Operation.produces do
+while i < M2.API.Paths[y].Operation.consumes do
     if  NOT M1.API.Paths[x].Operation.consumes.Found(consumeM1 => consumeM1== M2.API.Paths[y].Operation.consumes[i]) then
         contentTypeConsumeUpdated= true
     endif
