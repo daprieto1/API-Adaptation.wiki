@@ -116,7 +116,7 @@ M2.API.Paths[y].Parameters > 0 AND
 ```
 renameParam = false
 while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Operation.Parameters.Length do
-    if    M1.API.Paths[x].Operation.Parameters[i].name != M2.API.Paths[y].Operation.Parameters[i].name    AND
+    if  M1.API.Paths[x].Operation.Parameters[i].name != M2.API.Paths[y].Operation.Parameters[i].name    AND
         M1.API.Paths[x].Operation.Parameters[i].type == M2.API.Paths[y].Operation.Parameters[i].type    then
         renameParam = true
     endif
@@ -210,6 +210,30 @@ if M1.API.Paths[x].post != null AND M2.API.Paths[y].post == null then
 endif
 ```
 
+# Change Default Value of Parameter
+Default upper bound parameter is adder or updated
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+M1.API.Paths[x].Parameters > 0 AND
+M2.API.Paths[y].Parameters > 0 AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+```
+**action:**
+```
+changeDefaultValue= false
+while i < M1.API.Paths[x].Operation.Parameters.Length AND i < M2.API.Paths[y].Operation.Parameters.Length do
+    if  M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[i].name    AND
+        M1.API.Paths[x].Operation.Parameters[i].type == M2.API.Paths[y].Operation.Parameters[i].type AND
+        M1.API.Paths[x].Operation.Parameters[i].default != M2.API.Paths[y].Operation.Parameters[i].default then
+        changeDefaultValue = true
+    endif
+endwhile
+```
 #
 
 **guard:**
