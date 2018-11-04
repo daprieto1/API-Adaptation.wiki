@@ -404,20 +404,20 @@ while i < M1.API.definitions.Length do
     schemaM1 = M1.API.definitions[i]
     
     //Validate if the schemaM1 is used as return type in the version N+1
-    if M2.API.responses.Find(resM2 => resM2.schema.name  == schemaM1.schema.name) then     
+    if M2.API.responses.Find(resM2 => resM2.schema.name  == schemaM1.name) then     
         //find the schema in the version n+1
         schemaM2 = M2.API.definitions.Get(schemaM2 => schemaM2.name  == M1.API.definitions[i].name)
         
         //the schema has a new property
         while j < schemaM2.properties.Length do
-            if NOT schemaM1.properties.Find(prop1 => prop1.name == schemaM2.properties[j].name then
+            if NOT schemaM1.properties.Find(prop1 => prop1.name == schemaM2.properties[j].name) then
                 propertyAdded = true
             endif
         endwhile
         
         //the schema has a new property
         while j < schemaM1.properties.Length do
-            if NOT schemaM2.properties.Find(prop2 => prop2.name == schemaM1.properties[j].name then
+            if NOT schemaM2.properties.Find(prop2 => prop2.name == schemaM1.properties[j].name) then
                 propertyRemoved = true
             endif
         endwhile
@@ -427,12 +427,45 @@ endwhile
 returnSchemaUpdated = propertyAdded || propertyRemoved
 ```
 
-#
+# Modify parameter Schema Type
+A parameter type of a method is the same class but the definition of it was updated
 
 **guard:**
 ```
+Exist (M1, M2) AND
+M1.API.definitions[x].name == M2.API.definitions[y].name AND
+0 < x < M1.API.definitions.Length AND
+0 < Y < M2.API.definitions.Length
 ```
 **action:**
 ```
+propertyAdded = false
+propertyRemoved = false
+paramSchemaUpdated = false
+while i < M1.API.definitions.Length do
+    schemaM1 = M1.API.definitions[i]
+    
+    //Validate if the schemaM1 is used as parameter type in the version N+1
+    if M2.API.parameters.Find(param2=> param2.schema.name  == schemaM1.name) then     
+        //find the schema in the version n+1
+        schemaM2 = M2.API.definitions.Get(schemaM2 => schemaM2.name  == M1.API.definitions[i].name)
+        
+        //the schema has a new property
+        while j < schemaM2.properties.Length do
+            if NOT schemaM1.properties.Find(prop1 => prop1.name == schemaM2.properties[j].name) then
+                propertyAdded = true
+            endif
+        endwhile
+        
+        //the schema has a new property
+        while j < schemaM1.properties.Length do
+            if NOT schemaM2.properties.Find(prop2 => prop2.name == schemaM1.properties[j].name) then
+                propertyRemoved = true
+            endif
+        endwhile
+    endif
+endwhile
+
+paramSchemaUpdated= propertyAdded || propertyRemoved
 ```
 
