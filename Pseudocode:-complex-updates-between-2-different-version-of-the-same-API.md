@@ -79,14 +79,3 @@ if   M1.API.Paths[x].Operation.Responses[i].schema != M2.API.Paths[y].Operation.
 end
 ```
 
-
-# 
-
-**guard:**
-```
-
-```
-**action:**
-```
-
-```
