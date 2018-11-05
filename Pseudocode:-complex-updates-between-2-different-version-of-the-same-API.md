@@ -56,7 +56,28 @@ if removedResponses.Find(resp => resp.code == 401 || resp.code == 403 || resp.co
 	restrictionRemoved = true
 endif
 ```
+# Expose Data
+It can be identified if a method has the [Content Type](https://github.com/daprieto1/API-Adaptation/wiki/Pseudocode:-simple-updates-between-2-different-version-of-the-same-API#modify-content-type) and [Type of Return value](https://github.com/daprieto1/API-Adaptation/wiki/Pseudocode:-simple-updates-between-2-different-version-of-the-same-API#change-type-of-return-value) changes at the same time 
 
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+M1.API.Paths[x].Operation.Responses[i].code == M2.API.Paths[y].Operation.Responses[j].code AND 
+0 <= x < M1.API.Paths.Length AND
+0 <= y < M2.API.Paths.Length AND 
+0 <= i < M1.API.Paths[x].Operation.Responses AND
+0 <= j < M2.API.Paths[y].Operation.Responses
+```
+**action:**
+```
+exposeDataChange = false
+if   M1.API.Paths[x].Operation.Responses[i].schema != M2.API.Paths[y].Operation.Responses[j].schema AND
+    M1.API.Paths[x].Operation.produces != M2.API.Paths[y].Operation.produces then
+    exposeDataChange = true
+end
+```
 
 
 # 
