@@ -2,7 +2,9 @@
 Add new restriction in the API (using the [HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)). For this change we validate the following codes:
 
 401 Unauthorized
+
 403 Forbidden
+
 
 **guard:**
 ```
