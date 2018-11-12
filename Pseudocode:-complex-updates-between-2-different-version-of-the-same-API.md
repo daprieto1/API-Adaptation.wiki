@@ -3,9 +3,6 @@ Add new restriction in the API (using the [HTTP status codes](https://en.wikiped
 
 401 Unauthorized
 403 Forbidden
-405 Method Not Allowed
-407 Proxy Authentication Required
-410 Gone
 
 **guard:**
 ```
@@ -23,7 +20,7 @@ restrictionAdded = false
 newResponses = M2.API.Paths[y].Operation.Responses NOT EXIST M1.API.Paths[x].Operation.Responses
 
 //validate if one of the new responses return a security code
-if newResponses.Find(resp => resp.code == 401 || resp.code == 403 || resp.code == 405 || resp.code == 407 || resp.code ==410) then
+if newResponses.Find(resp => resp.code == 401 || resp.code == 403) then
     restrictionAdded = true
 endif
 ```
