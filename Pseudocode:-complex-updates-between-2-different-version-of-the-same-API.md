@@ -32,10 +32,6 @@ Remove a restriction in the API (using the [HTTP status codes](https://en.wikipe
 
 401 Unauthorized
 403 Forbidden
-405 Method Not Allowed
-407 Proxy Authentication Required
-410 Gone
-
 **guard:**
 ```
 Exist (M1, M2) AND
@@ -52,7 +48,7 @@ restrictionRemoved = false
 removedResponses = M1.API.Paths[x].Operation.Responses NOT EXIST M2.API.Paths[y].Operation.Responses 
 
 //validate if one of the removed responses return a security code
-if removedResponses.Find(resp => resp.code == 401 || resp.code == 403 || resp.code == 405 || resp.code == 407 || resp.code ==410) then 
+if removedResponses.Find(resp => resp.code == 401 || resp.code == 403) then 
 	restrictionRemoved = true
 endif
 ```
