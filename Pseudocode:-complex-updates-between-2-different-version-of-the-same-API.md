@@ -1,5 +1,5 @@
 # Relocate Multiple Parameters in One Parameter
-The parameter was changed of location, query param to body for example
+The parameters were relocated in different object and in diferent location.
 
 **guard:**
 ```
