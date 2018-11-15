@@ -1,5 +1,3 @@
-**Runtime changes between 2 different version of the same API**
-
 # Relocate Same Parameter
 
 The parameter was changed of location, query param to body for example. Same name
