@@ -1,5 +1,31 @@
 **Runtime changes between 2 different version of the same API**
 
+# Relocate Same Parameter
+
+The parameter was changed of location, query param to body for example. Same name
+
+**guard:**
+```
+Exist (M1, M2) AND
+M1.API.Paths[x].RelativePath== M2.API.Paths[y].RelativePath AND
+M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
+0 <= x < M1.API.Paths.Length AND
+0 <= Y < M2.API.Paths.Length
+
+```
+**action:**
+```
+parameterRelocated = false
+while i < M1.API.Paths[x].Operation.Parameters.Legth do
+	while j < M2.API.Paths[y].Operation.Parameters.Length do
+		if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[j].name AND  
+		   M1.API.Paths[x].Operation.Parameters[i].type == M2.API.Paths[y].Operation.Parameters[j].type	AND
+		   M1.API.Paths[x].Operation.Parameters[i].location != M2.API.Paths[y].Operation.Parameters[j].location then
+			parameterRelocated = true;
+		endif
+	endwhile
+endwhile
+```
 
 # Change Type of Parameter
 Change the type of parameter or update the definition of the current type.
