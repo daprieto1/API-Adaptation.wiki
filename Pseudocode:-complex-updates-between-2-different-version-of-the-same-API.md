@@ -1,5 +1,7 @@
-# Relocate Multiple Parameters in One Parameter
-The parameters were relocated in different object and in diferent location.
+# Relocate Parameters
+The parameters were relocated. This update can be identify in two different ways:
+* Relocate Multiple Parameters in One Parameter:The parameters were relocated in different object and in diferent location.
+* Relocate Same Parameter: The parameter was changed of location, query param to body for example. Same name
 
 **guard:**
 ```
@@ -11,6 +13,7 @@ M1.API.Paths[x].Operation == M2.API.Paths[y].Operation AND
 ```
 **action:**
 ```
+/********Relocate Multiple Parameters in One Parameter******/
 //Get all parameters that were removed in the new version
 removedParameters = M1.API.Paths[x].Operation.Parameters NOT EXISTS M2.API.Paths[y].Operation.Parameters
 
@@ -26,6 +29,18 @@ while i < removedParameters.Length do
                 canBeRelocatedParameter = true
             endif
     endwhile
+endwhile
+
+/********Relocate Same Parameter******/
+parameterRelocated = false
+while i < M1.API.Paths[x].Operation.Parameters.Legth do
+	while j < M2.API.Paths[y].Operation.Parameters.Length do
+		if M1.API.Paths[x].Operation.Parameters[i].name == M2.API.Paths[y].Operation.Parameters[j].name AND  
+		   M1.API.Paths[x].Operation.Parameters[i].type == M2.API.Paths[y].Operation.Parameters[j].type	AND
+		   M1.API.Paths[x].Operation.Parameters[i].location != M2.API.Paths[y].Operation.Parameters[j].location then
+			parameterRelocated = true;
+		endif
+	endwhile
 endwhile
 ```
 
